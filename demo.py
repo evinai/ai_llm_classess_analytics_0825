@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""
+Quick Demo Script - Togai LLM Analytics Package
+
+This script demonstrates the completed analytics package with all features.
+Run this to see the package in action!
+"""
+
+import sys
+from pathlib import Path
+
+# Add the package to the Python path for development
+package_root = Path(__file__).parent / "src"
+sys.path.insert(0, str(package_root))
+
+
+def demo():
+    """Quick demonstration of the package capabilities"""
+
+    print("🚀 TOGAI LLM ANALYTICS - PACKAGE DEMO")
+    print("=" * 50)
+
+    try:
+        from togai_llm_analytics import (
+            setup_database,
+            SalesAnalyzerRegular,
+            SalesAnalyzerDataclass,
+            SalesAnalyzerPydantic,
+            LLMRecommendationEngine,
+        )
+
+        print("✅ Package imported successfully!")
+    except ImportError as e:
+        print(f"❌ Import failed: {e}")
+        return
+
+    # Setup
+    print("\n📊 Setting up demo database...")
+    db_manager = setup_database("sqlite:///demo.db")
+    llm_engine = LLMRecommendationEngine()
+
+    print(f"✅ Database ready with sample data")
+    print(f"🤖 LLM engine: {'Available' if llm_engine.available else 'Mock mode'}")
+
+    # Quick analytics demo
+    print("\n📈 ANALYTICS DEMO:")
+    print("-" * 30)
+
+    # Test Pydantic (fastest and most modern)
+    analyzer = SalesAnalyzerPydantic(db_manager=db_manager, llm_engine=llm_engine)
+
+    print(f"💰 Total Revenue: ${analyzer.total_revenue:,.2f}")
+    print(f"👥 Customers: {analyzer.total_customers}")
+    print(f"🛒 Sales: {analyzer.total_sales}")
+    print(f"📊 Avg Order: ${analyzer.average_order_value:.2f}")
+    print(f"🏆 Top Product: {analyzer.top_product.get('product', 'N/A')}")
+
+    # Export demo
+    filename = analyzer.export_analytics("demo_analytics.json")
+    print(f"\n💾 Analytics exported to: {filename}")
+
+    # Cleanup
+    db_manager.close_engine()
+
+    print("\n🎯 DEMO COMPLETE!")
+    print("\nTry these commands:")
+    print("  📦 pip install -e .")
+    print("  🖥️  togai-analytics --help")
+    print("  🐍 python examples/basic_usage.py")
+    print("  🧪 pytest tests/")
+
+
+if __name__ == "__main__":
+    demo()
