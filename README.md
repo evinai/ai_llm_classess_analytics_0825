@@ -1,13 +1,6 @@
 # Togai LLM Analytics
 
-[![Tests](https://img.shields.io/badge/tests-5%20passed-brightgreen)](https://github.com/togai/togai-llm-analytics)
-[![Coverage](https://img.shields.io/badge/coverage-37%25-yellow)](https://github.com/togai/togai-llm-analytics)
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Code Style](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0%2B-red)](https://www.sqlalchemy.org/)
-[![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-412991)](https://openai.com/)
-[![Pydantic](https://img.shields.io/badge/Pydantic-v2-FF6B6B)](https://pydantic.dev/)
+[![Tests](https://img.shields.io/badge/tests-5%20passed-brightgreen)](https://github.com/togai/togai-llm-analytics)[![Coverage](https://img.shields.io/badge/coverage-37%25-yellow)](https://github.com/togai/togai-llm-analytics)[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/downloads/)[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)[![Code Style](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0%2B-red)](https://www.sqlalchemy.org/)[![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-412991)](https://openai.com/)[![Pydantic](https://img.shields.io/badge/Pydantic-v2-FF6B6B)](https://pydantic.dev/)
 
 A modern Python analytics package demonstrating SQLAlchemy ORM, different Python class approaches, and OpenAI LLM integration for intelligent business insights.
 

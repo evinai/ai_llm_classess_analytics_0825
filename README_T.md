@@ -1,0 +1,1 @@
+0825-Good example of llm data analysys with comrehensive model selection and validation and comparison of pydantc datacass and regular class usages
