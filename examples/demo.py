@@ -26,9 +26,7 @@ def demo():
     try:
         from togai_llm_analytics import (
             LLMRecommendationEngine,
-            SalesAnalyzerDataclass,
             SalesAnalyzerPydantic,
-            SalesAnalyzerRegular,
             setup_database,
         )
 
@@ -43,7 +41,7 @@ def demo():
     db_manager = setup_database(f"sqlite:///{demo_db_path}")
     llm_engine = LLMRecommendationEngine()
 
-    print(f"✅ Database ready with sample data")
+    print("✅ Database ready with sample data")
     print(f"🤖 LLM engine: {'Available' if llm_engine.available else 'Mock mode'}")
 
     # Quick analytics demo
@@ -68,7 +66,7 @@ def demo():
     db_manager.close_engine()
 
     print("\n🎯 DEMO COMPLETE!")
-    print(f"\n📁 Files created in examples folder:")
+    print("\n📁 Files created in examples folder:")
     print(f"  🗄️  {demo_db_path}")
     print(f"  📊 {demo_analytics_path}")
     print("\nTry these commands:")
