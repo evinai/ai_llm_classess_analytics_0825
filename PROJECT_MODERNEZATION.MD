@@ -30,7 +30,7 @@ Created a full-featured Makefile with 15+ targets for complete development lifec
 - `make build`: Build distribution packages (wheel + sdist)
 - `make dist`: Build and check distribution packages with twine
 - `make install-dist`: Install distribution to new venv for testing
-- `make test-dist`: Test the installed distribution package
+- `make test-dist`: Test the installed distribution package with full pytest suite
 
 ### Maintenance:
 - `make clean`: Clean up build artifacts, caches, and temporary files
@@ -131,10 +131,13 @@ Created a full-featured Makefile with 15+ targets for complete development lifec
 
 ## ✅ Distribution Testing & Validation
 
-- **Built packages**: Source distribution (`.tar.gz`) successfully created
+- **Built packages**: Source distribution (`.tar.gz`) and wheel (`.whl`) successfully created
 - **Installation testing**: Package installs correctly via make targets
 - **Console script testing**: `togai-analytics` command available
 - **Import validation**: All modules import correctly
+- **Full test suite on installed packages**: Both Makefile and CI run complete pytest suite on installed wheel
+- **Clean environment testing**: Distribution packages tested in isolated virtual environments
+- **Packaging integrity verification**: Ensures packaged version works identically to source code
 
 ## ✅ Quality Assurance & Code Standards
 

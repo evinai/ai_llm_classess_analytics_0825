@@ -196,14 +196,18 @@ install-dist: dist
 # Test the installed distribution package
 test-dist: install-dist
 	@echo "🧪 Testing installed distribution package..."
+	@echo "Installing test dependencies..."
+	$(UV) pip install pytest pytest-cov --python $(DIST_VENV_NAME)/bin/python
 	@echo "Testing basic import..."
 	$(DIST_VENV_NAME)/bin/python -c "import $(PACKAGE_NAME); print('✅ Import successful')"
 	@echo "Testing CLI command..."
 	$(DIST_VENV_NAME)/bin/python -c "from $(PACKAGE_NAME).cli import main; print('✅ CLI import successful')"
+	@echo "Running full test suite on installed package..."
+	$(DIST_VENV_NAME)/bin/python -m pytest tests/ -v --tb=short
 	@echo "✅ Distribution package test completed successfully"
 
 # Run full development cycle
-all: format lint test build
+all: format lint test build test-dist
 	@echo "🎉 Full development cycle completed successfully!"
 
 # Clean virtual environments

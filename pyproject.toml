@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "togai-llm-analytics"
-version = "0.1.0"
+dynamic = ["version"]
 description = "A modern analytics package demonstrating SQLAlchemy ORM, different Python class approaches, and LLM integration"
 readme = "README.md"
 license = { file = "LICENSE" }
