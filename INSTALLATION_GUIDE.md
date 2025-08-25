@@ -276,10 +276,10 @@ pip install --upgrade https://github.com/evinai/ai_llm_classess_analytics_0825/r
 
 ## 📊 Version Compatibility
 
-| Version | Python Support | Features |
-|---------|----------------|----------|
+| Version | Python Support | Features                             |
+| ------- | -------------- | ------------------------------------ |
 | 0.1.x   | 3.9 - 3.12     | Core analytics, CLI, LLM integration |
-| Future  | 3.9 - 3.13     | Enhanced features |
+| Future  | 3.9 - 3.13     | Enhanced features                    |
 
 ---
 
