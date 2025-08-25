@@ -1,1 +1,3 @@
 0825-Good example of llm data analysys with comrehensive model selection and validation and comparison of pydantc datacass and regular class usages. The pacakge has been modernized to use hatchling pyproject.toml build system, ruff linting, black formatting, mypy type checking, and a comprehensive Makefile for development workflow.
+
+Created ci workflows for linting, testing, and publishing to PyPI. Added GitHub templates for issues and PRs. Updated README with badges and examples. Overall, a great example of a well-maintained Python package for llm data analysis. God reference projects for best practices in Python packaging and development workflow.
