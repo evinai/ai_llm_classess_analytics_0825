@@ -1,5 +1,4 @@
-"""
-Database operations and data seeding utilities.
+"""Database operations and data seeding utilities.
 
 This module provides database repository patterns and utilities:
 - DataSeeder: Sample data generation for testing/demo
@@ -9,9 +8,11 @@ This module provides database repository patterns and utilities:
 
 import os
 from datetime import datetime, timedelta
+from typing import Any
+
 from sqlalchemy.orm import Session
-from typing import List, Dict, Any
-from ..models import Customer, Sale, DatabaseManager
+
+from ..models import Customer, DatabaseManager, Sale
 
 
 class DataSeeder:
@@ -20,12 +21,12 @@ class DataSeeder:
     def __init__(self, db_manager: DatabaseManager):
         self.db_manager = db_manager
 
-    def seed_sample_data(self) -> Dict[str, int]:
-        """
-        Seed the database with sample sales and customer data.
+    def seed_sample_data(self) -> dict[str, int]:
+        """Seed the database with sample sales and customer data.
 
         Returns:
             Dictionary with counts of created records
+
         """
         session = self.db_manager.get_session()
 
@@ -154,7 +155,7 @@ class DataRepository:
     def __init__(self, db_manager: DatabaseManager):
         self.db_manager = db_manager
 
-    def get_all_customers(self) -> List[Customer]:
+    def get_all_customers(self) -> list[Customer]:
         """Get all customers from the database"""
         session = self.db_manager.get_session()
         try:
@@ -162,7 +163,7 @@ class DataRepository:
         finally:
             session.close()
 
-    def get_all_sales(self) -> List[Sale]:
+    def get_all_sales(self) -> list[Sale]:
         """Get all sales from the database"""
         session = self.db_manager.get_session()
         try:
@@ -170,7 +171,7 @@ class DataRepository:
         finally:
             session.close()
 
-    def get_sales_with_customers(self) -> List[Sale]:
+    def get_sales_with_customers(self) -> list[Sale]:
         """Get all sales with their associated customer data"""
         session = self.db_manager.get_session()
         try:
@@ -186,7 +187,7 @@ class DataRepository:
         finally:
             session.close()
 
-    def get_sales_by_customer(self, customer_id: int) -> List[Sale]:
+    def get_sales_by_customer(self, customer_id: int) -> list[Sale]:
         """Get all sales for a specific customer"""
         session = self.db_manager.get_session()
         try:
@@ -203,7 +204,7 @@ class DataRepository:
         finally:
             session.close()
 
-    def get_customer_tier_distribution(self) -> Dict[str, int]:
+    def get_customer_tier_distribution(self) -> dict[str, int]:
         """Get distribution of customers by tier"""
         session = self.db_manager.get_session()
         try:
@@ -216,7 +217,7 @@ class DataRepository:
         finally:
             session.close()
 
-    def get_product_revenue_summary(self) -> List[Dict[str, Any]]:
+    def get_product_revenue_summary(self) -> list[dict[str, Any]]:
         """Get revenue summary by product"""
         session = self.db_manager.get_session()
         try:
@@ -246,14 +247,14 @@ class DataRepository:
 def setup_database(
     database_url: str = "sqlite:///./data/analytics.db",
 ) -> DatabaseManager:
-    """
-    Set up the database with tables and sample data.
+    """Set up the database with tables and sample data.
 
     Args:
         database_url: SQLAlchemy database URL
 
     Returns:
         Configured DatabaseManager instance
+
     """
     # Ensure data directory exists
     data_dir = os.path.dirname(database_url.replace("sqlite:///", ""))
@@ -275,4 +276,4 @@ def setup_database(
 
 
 # Package exports
-__all__ = ["DataSeeder", "DataRepository", "setup_database"]
+__all__ = ["DataRepository", "DataSeeder", "setup_database"]

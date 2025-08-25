@@ -1,5 +1,4 @@
-"""
-Command Line Interface for Togai LLM Analytics
+"""Command Line Interface for Togai LLM Analytics
 
 This module provides a CLI interface to run analytics and generate reports.
 """
@@ -10,11 +9,11 @@ from pathlib import Path
 from typing import Optional
 
 from . import (
-    setup_database,
-    SalesAnalyzerRegular,
+    LLMRecommendationEngine,
     SalesAnalyzerDataclass,
     SalesAnalyzerPydantic,
-    LLMRecommendationEngine,
+    SalesAnalyzerRegular,
+    setup_database,
 )
 
 
@@ -116,7 +115,6 @@ def run_analytics(
     verbose: bool = False,
 ):
     """Run analytics with the specified approach"""
-
     if verbose:
         print(f"🔍 Running {approach} analytics...")
 
@@ -178,7 +176,7 @@ def run_performance_test(db_manager, llm_engine, verbose: bool = False):
         results[approach] = elapsed
 
     # Display results
-    print(f"\n⚡ Performance Test Results:")
+    print("\n⚡ Performance Test Results:")
     sorted_results = sorted(results.items(), key=lambda x: x[1])
 
     for i, (approach, time_taken) in enumerate(sorted_results, 1):

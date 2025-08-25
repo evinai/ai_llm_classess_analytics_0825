@@ -1,0 +1,10 @@
+# Core runtime dependencies
+# This project uses modern pyproject.toml for dependency management
+# Core dependencies are defined in pyproject.toml [project.dependencies]
+# This file exists for compatibility with older pip/setup.py workflows
+
+sqlalchemy>=2.0.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+openai>=1.0.0
+httpx>=0.25.0

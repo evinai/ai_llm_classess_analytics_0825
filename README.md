@@ -1,6 +1,6 @@
 # Togai LLM Analytics
 
-[![Tests](https://img.shields.io/badge/tests-5%20passed-brightgreen)](https://github.com/togai/togai-llm-analytics)[![Coverage](https://img.shields.io/badge/coverage-37%25-yellow)](https://github.com/togai/togai-llm-analytics)[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/downloads/)[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)[![Code Style](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0%2B-red)](https://www.sqlalchemy.org/)[![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-412991)](https://openai.com/)[![Pydantic](https://img.shields.io/badge/Pydantic-v2-FF6B6B)](https://pydantic.dev/)
+[![Tests](https://img.shields.io/badge/tests-5%20passed-brightgreen)](https://github.com/togai/togai-llm-analytics)[![Coverage](https://img.shields.io/badge/coverage-27%25-orange)](https://github.com/togai/togai-llm-analytics)[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/downloads/)[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)[![Code Style](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)[![Linting](https://img.shields.io/badge/linting-ruff-261230.svg)](https://github.com/astral-sh/ruff)[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0%2B-red)](https://www.sqlalchemy.org/)[![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-412991)](https://openai.com/)[![Pydantic](https://img.shields.io/badge/Pydantic-v2-FF6B6B)](https://pydantic.dev/)
 
 A modern Python analytics package demonstrating SQLAlchemy ORM, different Python class approaches, and OpenAI LLM integration for intelligent business insights.
 
@@ -24,7 +24,7 @@ pip install togai-llm-analytics
 ```bash
 # Clone the repository
 git clone https://github.com/togai/togai-llm-analytics.git
-cd togai-llm-analytics-api
+cd togai-llm-analytics
 
 # Install in development mode
 pip install -e .
@@ -245,9 +245,6 @@ This document covers:
 The package includes a powerful CLI tool for running analytics:
 
 ```bash
-# Setup database with sample data
-togai-analytics --setup-sample-data
-
 # Run analytics with specific approach
 togai-analytics --approach pydantic --output report.json
 
@@ -260,7 +257,12 @@ togai-analytics --llm-model gpt-3.5-turbo --output quick_analysis.json
 togai-analytics --all-approaches --performance-test
 
 # Run without LLM integration
-togai-analytics --no-llm --approach dataclass
+togai-analytics --skip-llm --approach dataclass
+
+# Package management
+togai-analytics --clean              # Clean all workspace artifacts
+togai-analytics --clean-reports      # Clean only reports and temp files
+togai-analytics --build-dist         # Build distribution packages
 ```
 
 ### CLI Options
@@ -270,10 +272,12 @@ togai-analytics --no-llm --approach dataclass
 - `--approach`: Choose regular, dataclass, or pydantic
 - `--all-approaches`: Test all three approaches
 - `--performance-test`: Compare performance between approaches
-- `--setup-sample-data`: Initialize database with sample data
 - `--llm-model`: Choose OpenAI model (gpt-4o-mini, gpt-4o, gpt-4-turbo, gpt-3.5-turbo)
-- `--no-llm`: Disable LLM recommendations
+- `--skip-llm`: Disable LLM recommendations
 - `--verbose`: Enable detailed output
+- `--clean`: Clean package workspace (remove build artifacts, reports, temp files)
+- `--build-dist`: Build distribution files (wheel and source distribution)
+- `--clean-reports`: Clean only analytics reports and temporary databases
 
 ## 🧪 Examples
 
@@ -306,37 +310,84 @@ python examples/model_selection_demo.py
 ```bash
 # Clone and install in development mode
 git clone https://github.com/togai/togai-llm-analytics.git
-cd togai-llm-analytics-api
+cd togai-llm-analytics
 pip install -e ".[dev]"
 
-# Run tests
-pytest
+# Or use our modern development workflow with Makefile
+make install-dev     # Install with development dependencies
+make test           # Run tests with coverage
+make format         # Format code with Black and Ruff
+make lint           # Run linting with Ruff and MyPy
+make all            # Complete development cycle
+```
 
-# Format code
-black src/
-isort src/
+### Modern Development Workflow
 
-# Type checking
-mypy src/
+This project uses a comprehensive **Makefile** with 15+ targets for complete development lifecycle:
+
+```bash
+# Environment Management
+make venv           # Create virtual environment using UV
+make install        # Install package in development mode
+make install-dev    # Install with development dependencies
+make install-examples # Install optional LLM dependencies
+
+# Code Quality & Testing
+make test           # Run tests with pytest and coverage
+make format         # Format code with Black and Ruff
+make lint           # Run linting with Ruff and MyPy (developer-friendly)
+make examples       # Run all example files
+
+# Distribution & Deployment
+make build          # Build distribution packages (wheel + sdist)
+make dist           # Build and check distribution packages with twine
+make install-dist   # Install distribution to new venv for testing
+make test-dist      # Test the installed distribution package
+
+# Maintenance
+make clean          # Clean up build artifacts, caches, and temporary files
+make all            # Run full development cycle (format, lint, test, build)
+make help           # Display all available targets with descriptions
 ```
 
 ### Running Tests
 
 ```bash
-# Run all tests
+# Run all tests with our Makefile
+make test
+
+# Or use pytest directly
 pytest
 
 # Run with verbose output
 pytest -v
 
-# Run with coverage (if pytest-cov is installed)
+# Run with coverage (included in make test)
 pytest --cov=togai_llm_analytics
 
 # Run specific test file
 pytest tests/test_basic.py
 ```
 
-**Current Test Status**: ✅ 5/5 tests passing
+**Current Test Status**: ✅ 5/5 tests passing, 27% coverage
+
+### Modern Tooling Configuration
+
+This project uses modern Python development tools:
+
+- **Ruff**: Fast, modern linter replacing flake8/isort (configured for errors, imports, modern Python)
+- **Black**: Code formatter with 88-character line length
+- **MyPy**: Type checker configured for developer-friendly experience (non-blocking)
+- **Pytest**: Testing with coverage reporting
+- **UV**: Fast package manager for virtual environments
+- **Hatchling**: Modern build backend for distribution
+
+**Tool Configuration Highlights**:
+
+- Ruff focuses on critical errors while delegating formatting to Black
+- MyPy configured to be permissive for rapid development (warnings only)
+- All tools coordinated through comprehensive Makefile workflow
+- Clean separation between code quality and development velocity
 
 ## 📝 License
 
@@ -454,18 +505,25 @@ togai-llm-analytics-api/
 ```bash
 # Setup development environment
 git clone <repository>
-cd togai-llm-analytics-api
+cd togai-llm-analytics
 python -m venv venv
 source venv/bin/activate  # or `venv\Scripts\activate` on Windows
 pip install -e ".[dev]"
 
-# Development cycle
-togai-analytics --clean              # Clean workspace
-pytest                              # Run tests
-togai-analytics --performance-test  # Test performance
-togai-analytics --build-dist        # Build package
+# Or use our modern UV-based workflow
+make venv            # Create environment with UV (faster)
+make install-dev     # Install development dependencies
 
-# CI/CD ready
-# GitHub Actions automatically run tests, linting, and builds on push
+# Development cycle with Makefile
+make clean           # Clean workspace
+make format          # Format code (Black + Ruff)
+make lint            # Lint code (Ruff + MyPy, developer-friendly)
+make test            # Run tests with coverage
+make build           # Build package
+
+# Complete workflow
+make all             # Run format, lint, test, build in sequence
+
+# CI/CD ready - GitHub Actions automatically run tests, linting, and builds on push
 ```
 

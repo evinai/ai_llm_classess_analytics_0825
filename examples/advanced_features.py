@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-Advanced Features Example for Togai LLM Analytics
+"""Advanced Features Example for Togai LLM Analytics
 
 This example demonstrates advanced features including:
 - Custom database setup
@@ -9,10 +8,10 @@ This example demonstrates advanced features including:
 - Custom analytics workflows
 """
 
-import os
 import sys
 import time
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 # Add the package to the Python path for development
@@ -25,15 +24,15 @@ load_dotenv()
 # Import the analytics package
 try:
     from togai_llm_analytics import (
+        Customer,
         DatabaseManager,
-        DataSeeder,
         DataRepository,
-        SalesAnalyzerRegular,
+        DataSeeder,
+        LLMRecommendationEngine,
+        Sale,
         SalesAnalyzerDataclass,
         SalesAnalyzerPydantic,
-        LLMRecommendationEngine,
-        Customer,
-        Sale,
+        SalesAnalyzerRegular,
     )
 
     print("✅ Successfully imported togai_llm_analytics")
@@ -217,7 +216,7 @@ def detailed_llm_analysis(analyzer, approach_name):
         }
 
         for key, title in categories.items():
-            if key in recommendations and recommendations[key]:
+            if recommendations.get(key):
                 print(f"\n{title}:")
                 content = recommendations[key]
                 # Limit display to first 300 characters for readability
@@ -231,14 +230,14 @@ def detailed_llm_analysis(analyzer, approach_name):
 
 def advanced_data_analysis(db_manager):
     """Perform advanced data analysis using the repository directly"""
-    print(f"\n🔍 ADVANCED DATA ANALYSIS")
+    print("\n🔍 ADVANCED DATA ANALYSIS")
     print("-" * 50)
 
     repository = DataRepository(db_manager)
 
     # Customer analysis
     customers = repository.get_all_customers()
-    print(f"👥 Customer Analysis:")
+    print("👥 Customer Analysis:")
     print(f"   Total Customers: {len(customers)}")
 
     tier_dist = repository.get_customer_tier_distribution()
@@ -248,9 +247,9 @@ def advanced_data_analysis(db_manager):
 
     # Product analysis
     products = repository.get_product_revenue_summary()
-    print(f"\n📦 Product Analysis:")
+    print("\n📦 Product Analysis:")
     print(f"   Total Products: {len(products)}")
-    print(f"   Product Performance:")
+    print("   Product Performance:")
 
     for i, product in enumerate(products[:5], 1):
         print(
@@ -261,7 +260,7 @@ def advanced_data_analysis(db_manager):
     total_revenue = repository.get_total_revenue()
     sales = repository.get_all_sales()
 
-    print(f"\n💰 Revenue Analysis:")
+    print("\n💰 Revenue Analysis:")
     print(f"   Total Revenue: ${total_revenue:,.2f}")
     print(f"   Average Sale Value: ${total_revenue/len(sales):,.2f}")
     print(f"   Revenue per Customer: ${total_revenue/len(customers):,.2f}")
@@ -277,7 +276,7 @@ def advanced_data_analysis(db_manager):
     top_customer_id = max(customer_revenues, key=customer_revenues.get)
     top_customer = repository.get_customer_by_id(top_customer_id)
 
-    print(f"\n🌟 Top Customer:")
+    print("\n🌟 Top Customer:")
     print(f"   Name: {top_customer.name}")
     print(f"   Email: {top_customer.email}")
     print(f"   Tier: {top_customer.tier}")
@@ -321,7 +320,7 @@ def model_comparison_demo(db_manager):
         "total_sales": len(repository.get_all_sales()),
     }
 
-    print(f"\n🧪 Testing with sample data:")
+    print("\n🧪 Testing with sample data:")
     print(f"   Revenue: ${sample_data['total_revenue']:,.2f}")
     print(f"   Customers: {sample_data['total_customers']}")
     print(f"   Sales: {sample_data['total_sales']}")
@@ -374,7 +373,7 @@ def main():
     llm_engine = LLMRecommendationEngine(model=model_choice)
 
     print(f"📋 Selected model: {model_choice}")
-    print(f"🔧 Model capabilities: Fast analysis, cost-effective")
+    print("🔧 Model capabilities: Fast analysis, cost-effective")
 
     if llm_engine.available:
         print("✅ LLM engine ready")
@@ -409,7 +408,7 @@ def main():
         detailed_llm_analysis(analyzer_pydantic, "Pydantic Model")
 
     # 6. Export comprehensive analytics
-    print(f"\n💾 EXPORTING COMPREHENSIVE ANALYTICS")
+    print("\n💾 EXPORTING COMPREHENSIVE ANALYTICS")
     print("-" * 50)
 
     try:

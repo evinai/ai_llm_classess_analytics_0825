@@ -1,21 +1,20 @@
-"""
-Pydantic model implementation for sales analytics.
+"""Pydantic model implementation for sales analytics.
 
 This module demonstrates the modern Pydantic approach with automatic
 validation and computed fields using Pydantic v2.
 """
 
 import json
-from typing import Dict, Any, List, Optional
+from typing import Any, Optional
+
 from pydantic import BaseModel, Field, computed_field
 
-from ..database import DataRepository, DatabaseManager
+from ..database import DatabaseManager, DataRepository
 from ..llm import LLMRecommendationEngine
 
 
 class SalesAnalyzerPydantic(BaseModel):
-    """
-    Pydantic model for sales analytics with automatic validation.
+    """Pydantic model for sales analytics with automatic validation.
     Demonstrates modern validation and computed fields using Pydantic v2.
     """
 
@@ -31,7 +30,7 @@ class SalesAnalyzerPydantic(BaseModel):
         if self.llm_engine is None:
             object.__setattr__(self, "llm_engine", LLMRecommendationEngine())
 
-        print(f"✨ Pydantic: Initializing with database")
+        print("✨ Pydantic: Initializing with database")
         print(
             f"    🤖 LLM engine: {'Available' if self.llm_engine.available else 'Not available'}"
         )
@@ -75,7 +74,7 @@ class SalesAnalyzerPydantic(BaseModel):
 
     @computed_field
     @property
-    def customer_tier_distribution(self) -> Dict[str, int]:
+    def customer_tier_distribution(self) -> dict[str, int]:
         """Get distribution of customers by tier"""
         repository = getattr(self, "repository", None) or DataRepository(
             self.db_manager
@@ -84,7 +83,7 @@ class SalesAnalyzerPydantic(BaseModel):
 
     @computed_field
     @property
-    def top_product(self) -> Dict[str, Any]:
+    def top_product(self) -> dict[str, Any]:
         """Get the top-selling product by revenue"""
         repository = getattr(self, "repository", None) or DataRepository(
             self.db_manager
@@ -94,7 +93,7 @@ class SalesAnalyzerPydantic(BaseModel):
 
     @computed_field
     @property
-    def product_summary(self) -> List[Dict[str, Any]]:
+    def product_summary(self) -> list[dict[str, Any]]:
         """Get summary of all products by revenue"""
         repository = getattr(self, "repository", None) or DataRepository(
             self.db_manager
@@ -103,7 +102,7 @@ class SalesAnalyzerPydantic(BaseModel):
 
     @computed_field
     @property
-    def llm_recommendations(self) -> Dict[str, Any]:
+    def llm_recommendations(self) -> dict[str, Any]:
         """Generate AI-powered recommendations using LLM"""
         llm_engine = getattr(self, "llm_engine", None) or LLMRecommendationEngine()
         if not llm_engine.available:
@@ -123,14 +122,14 @@ class SalesAnalyzerPydantic(BaseModel):
         return llm_engine.generate_recommendations(analytics_data)
 
     def export_analytics(self, filename: str = "analytics_pydantic.json") -> str:
-        """
-        Export complete analytics with LLM recommendations to JSON file.
+        """Export complete analytics with LLM recommendations to JSON file.
 
         Args:
             filename: Output filename
 
         Returns:
             Path to the exported file
+
         """
         # Convert to dictionary including computed fields
         analytics_data = {

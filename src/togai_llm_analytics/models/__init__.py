@@ -1,5 +1,4 @@
-"""
-SQLAlchemy database models for sales and customer data.
+"""SQLAlchemy database models for sales and customer data.
 
 This module provides the core data models for the analytics package:
 - Customer: Customer information and relationships
@@ -7,19 +6,20 @@ This module provides the core data models for the analytics package:
 - DatabaseManager: Database connection and session management
 """
 
+from datetime import datetime
+from typing import Optional
+
 from sqlalchemy import (
     Column,
+    DateTime,
+    Float,
+    ForeignKey,
     Integer,
     String,
-    Float,
-    DateTime,
-    ForeignKey,
     create_engine,
 )
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship, sessionmaker
-from datetime import datetime
-from typing import Optional
 
 Base = declarative_base()
 
@@ -90,4 +90,4 @@ class DatabaseManager:
 
 
 # Package exports
-__all__ = ["Customer", "Sale", "DatabaseManager", "Base"]
+__all__ = ["Base", "Customer", "DatabaseManager", "Sale"]

@@ -1,5 +1,4 @@
-"""
-Togai LLM Analytics Package
+"""Togai LLM Analytics Package
 
 A modern analytics package demonstrating SQLAlchemy ORM, different Python class approaches,
 and LLM integration for intelligent business insights.
@@ -18,14 +17,14 @@ __author__ = "Analytics Team"
 __email__ = "analytics@togai.com"
 
 # Main package exports
-from .models import Customer, Sale, DatabaseManager
 from .analytics import (
-    SalesAnalyzerRegular,
     SalesAnalyzerDataclass,
     SalesAnalyzerPydantic,
+    SalesAnalyzerRegular,
 )
-from .llm import LLMRecommendationEngine
 from .database import DataRepository, DataSeeder, setup_database
+from .llm import LLMRecommendationEngine
+from .models import Customer, DatabaseManager, Sale
 
 __all__ = [
     # Models

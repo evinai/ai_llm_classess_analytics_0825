@@ -1,30 +1,30 @@
-"""
-Command Line Interface for Togai LLM Analytics
+"""Command Line Interface for Togai LLM Analytics
 
 This module provides a CLI interface to run analytics and generate reports,
 with additional package management capabilities.
 """
 
 import argparse
-import sys
+import glob
+import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from typing import Optional
-import os
+
 from dotenv import load_dotenv
+
+from . import (
+    LLMRecommendationEngine,
+    SalesAnalyzerDataclass,
+    SalesAnalyzerPydantic,
+    SalesAnalyzerRegular,
+    setup_database,
+)
 
 # Load environment variables from .env file
 load_dotenv()
-import glob
-
-from . import (
-    setup_database,
-    SalesAnalyzerRegular,
-    SalesAnalyzerDataclass,
-    SalesAnalyzerPydantic,
-    LLMRecommendationEngine,
-)
 
 
 def create_parser() -> argparse.ArgumentParser:
@@ -131,11 +131,11 @@ def clean_workspace(verbose: bool = False) -> None:
     # Patterns for files and directories to clean
     patterns_to_clean = [
         "build/",
-        "dist/", 
+        "dist/",
         "*.egg-info/",
         "**/__pycache__/",
         "**/*.pyc",
-        "**/*.pyo", 
+        "**/*.pyo",
         "**/*.pyd",
         ".pytest_cache/",
         ".coverage",
@@ -145,11 +145,11 @@ def clean_workspace(verbose: bool = False) -> None:
         "*.json",
         ".tox/",
         "reports/*.json",
-        "*.log"
+        "*.log",
     ]
-    
+
     cleaned_items = []
-    
+
     for pattern in patterns_to_clean:
         if pattern.endswith("/"):
             # Directory pattern
@@ -167,7 +167,7 @@ def clean_workspace(verbose: bool = False) -> None:
                     cleaned_items.append(item)
                     if verbose:
                         print(f"  Removed file: {item}")
-    
+
     if cleaned_items:
         print(f"✅ Cleaned {len(cleaned_items)} items from workspace")
     else:
@@ -179,15 +179,10 @@ def clean_reports(verbose: bool = False) -> None:
     if verbose:
         print("🧹 Cleaning reports and temporary files...")
 
-    patterns_to_clean = [
-        "*.json",
-        "*.db",
-        "reports/*.json",
-        "*.log"
-    ]
-    
+    patterns_to_clean = ["*.json", "*.db", "reports/*.json", "*.log"]
+
     cleaned_items = []
-    
+
     for pattern in patterns_to_clean:
         for item in glob.glob(pattern, recursive=True):
             if os.path.exists(item) and os.path.isfile(item):
@@ -198,7 +193,7 @@ def clean_reports(verbose: bool = False) -> None:
                 cleaned_items.append(item)
                 if verbose:
                     print(f"  Removed: {item}")
-    
+
     if cleaned_items:
         print(f"✅ Cleaned {len(cleaned_items)} report files")
     else:
@@ -209,30 +204,27 @@ def build_distribution(verbose: bool = False) -> None:
     """Build distribution packages (wheel and source distribution)"""
     if verbose:
         print("📦 Building distribution packages...")
-    
+
     try:
         # Clean dist directory first
         if os.path.exists("dist"):
             shutil.rmtree("dist")
             if verbose:
                 print("  Cleaned existing dist/ directory")
-        
+
         # Build packages
         if verbose:
             print("  Building wheel and source distribution...")
-        
+
         result = subprocess.run(
-            [sys.executable, "-m", "build"], 
-            capture_output=True, 
-            text=True,
-            check=True
+            [sys.executable, "-m", "build"], capture_output=True, text=True, check=True
         )
-        
+
         if verbose and result.stdout:
             print("  Build output:")
-            for line in result.stdout.strip().split('\n'):
+            for line in result.stdout.strip().split("\n"):
                 print(f"    {line}")
-        
+
         # List created files
         if os.path.exists("dist"):
             dist_files = list(Path("dist").glob("*"))
@@ -245,12 +237,12 @@ def build_distribution(verbose: bool = False) -> None:
                 print("⚠️  No distribution files found in dist/")
         else:
             print("⚠️  dist/ directory not created")
-            
+
     except subprocess.CalledProcessError as e:
         print(f"❌ Build failed: {e}")
         if verbose and e.stderr:
             print("  Error details:")
-            for line in e.stderr.strip().split('\n'):
+            for line in e.stderr.strip().split("\n"):
                 print(f"    {line}")
         raise
     except FileNotFoundError:
@@ -267,7 +259,6 @@ def run_analytics(
     verbose: bool = False,
 ):
     """Run analytics with the specified approach"""
-
     if verbose:
         print(f"🔍 Running {approach} analytics...")
 
@@ -299,7 +290,7 @@ def run_analytics(
         reports_dir = Path("reports")
         if reports_dir.exists():
             output_filename = reports_dir / output_filename
-        
+
         exported_file = analyzer.export_analytics(str(output_filename))
         print(f"📁 Analytics exported to: {exported_file}")
 
@@ -334,7 +325,7 @@ def run_performance_test(db_manager, llm_engine, verbose: bool = False):
         results[approach] = elapsed
 
     # Display results
-    print(f"\n⚡ Performance Test Results:")
+    print("\n⚡ Performance Test Results:")
     sorted_results = sorted(results.items(), key=lambda x: x[1])
 
     for i, (approach, time_taken) in enumerate(sorted_results, 1):
@@ -355,11 +346,11 @@ def main():
         if args.clean:
             clean_workspace(args.verbose)
             return 0
-        
+
         if args.clean_reports:
             clean_reports(args.verbose)
             return 0
-            
+
         if args.build_dist:
             build_distribution(args.verbose)
             return 0

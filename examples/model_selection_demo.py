@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""
-Model Selection Demo for Togai LLM Analytics
+"""Model Selection Demo for Togai LLM Analytics
 
 This script demonstrates how to use different OpenAI models
 with the LLM recommendation engine.
 """
 
-import os
 import sys
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 # Add the package to the Python path for development
@@ -21,9 +20,9 @@ load_dotenv()
 # Import the analytics package
 try:
     from togai_llm_analytics import (
-        setup_database,
-        SalesAnalyzerPydantic,
         LLMRecommendationEngine,
+        SalesAnalyzerPydantic,
+        setup_database,
     )
 
     print("✅ Successfully imported togai_llm_analytics")
@@ -109,7 +108,7 @@ def demonstrate_model_selection():
                 db_manager=db_manager, llm_engine=llm_engine
             )
 
-            print(f"\n📊 Sample Analytics Data:")
+            print("\n📊 Sample Analytics Data:")
             print(f"   💰 Revenue: ${analyzer.total_revenue:,.2f}")
             print(f"   👥 Customers: {analyzer.total_customers}")
             print(f"   🛒 Sales: {analyzer.total_sales}")
@@ -136,7 +135,7 @@ def demonstrate_model_selection():
         print(f"❌ Error testing {test_model}: {e}")
 
     # Show how to programmatically list all supported models
-    print(f"\n📚 Programmatic Model Information:")
+    print("\n📚 Programmatic Model Information:")
     print("-" * 60)
     supported_models = LLMRecommendationEngine.list_supported_models()
 
@@ -144,7 +143,7 @@ def demonstrate_model_selection():
         print(f"🤖 {model_name}: {model_data['description']}")
 
     # Model selection guidance
-    print(f"\n💡 Model Selection Guidance:")
+    print("\n💡 Model Selection Guidance:")
     print("-" * 60)
     print("🏭 For Production Apps:")
     print("   ✅ Use: gpt-4o-mini (best balance of speed, cost, and quality)")
@@ -163,7 +162,7 @@ def demonstrate_model_selection():
     print("   📈 Benefits: Decent speed and capability")
 
     # Code examples
-    print(f"\n💻 Code Examples:")
+    print("\n💻 Code Examples:")
     print("-" * 60)
     print("# Initialize with different models:")
     print('llm_fast = LLMRecommendationEngine(model="gpt-4o-mini")')
@@ -184,10 +183,10 @@ def main():
     """Main demo function"""
     try:
         demonstrate_model_selection()
-        print(f"\n✅ Model Selection Demo Completed Successfully!")
+        print("\n✅ Model Selection Demo Completed Successfully!")
 
     except KeyboardInterrupt:
-        print(f"\n⏹️  Demo interrupted by user")
+        print("\n⏹️  Demo interrupted by user")
     except Exception as e:
         print(f"\n❌ Demo failed: {e}")
         return 1

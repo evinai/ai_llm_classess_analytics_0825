@@ -29,6 +29,15 @@ env/
 ENV/
 env.bak/
 venv.bak/
+.venv/
+.venv-dist-test/
+
+# Modern Python Tools
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.uv/
 
 # IDE
 .vscode/
@@ -63,6 +72,10 @@ coverage.xml
 reports/*.json
 !reports/.gitkeep
 
+# Examples Demo Files (generated)
+examples/demo.db
+examples/demo_analytics.json
+
 # Logs
 *.log
 logs/
@@ -75,29 +88,6 @@ logs/
 .Trashes
 ehthumbs.db
 Thumbs.db
-
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# MyPy
-.mypy_cache/
-.dmypy.json
-dmypy.json
 
 # Jupyter Notebook
 .ipynb_checkpoints

@@ -1,1 +1,1 @@
-0825-Good example of llm data analysys with comrehensive model selection and validation and comparison of pydantc datacass and regular class usages
+0825-Good example of llm data analysys with comrehensive model selection and validation and comparison of pydantc datacass and regular class usages. The pacakge has been modernized to use hatchling pyproject.toml build system, ruff linting, black formatting, mypy type checking, and a comprehensive Makefile for development workflow.

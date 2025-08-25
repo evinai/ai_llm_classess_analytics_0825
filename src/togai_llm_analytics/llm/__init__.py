@@ -1,23 +1,26 @@
-"""
-LLM Integration for Analytics Application
+"""LLM Integration for Analytics Application.
 
-This module provides AI-powered insights and recommendations using OpenAI's GPT models.
+This module provides AI-powered insights and recommendatio        try:
+            # Simple test call
+            _ = self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": "Test connection"}],
+                max_tokens=5,
+            )
+            return True OpenAI's GPT models.
 The LLMRecommendationEngine integrates with the analytics data to generate
 intelligent business recommendations and insights.
 """
 
 import os
-import json
+from typing import Any, ClassVar, Optional
+
 import httpx
-from typing import Dict, Any, Optional
 from openai import OpenAI
-from dotenv import load_dotenv
-from pathlib import Path
 
 
 class LLMRecommendationEngine:
-    """
-    Enhanced LLM Recommendation Engine using OpenAI GPT models.
+    """Enhanced LLM Recommendation Engine using OpenAI GPT models.
 
     This class provides AI-powered insights and recommendations based on
     analytics data using OpenAI's GPT models.
@@ -30,7 +33,7 @@ class LLMRecommendationEngine:
     """
 
     # Supported models with descriptions
-    SUPPORTED_MODELS = {
+    SUPPORTED_MODELS: ClassVar[dict[str, dict[str, str]]] = {
         "gpt-4o-mini": {
             "description": "Fast, cost-effective, good for production",
             "use_case": "High-volume analytics, production apps",
@@ -58,13 +61,13 @@ class LLMRecommendationEngine:
     }
 
     def __init__(self, model: str = "gpt-4o-mini", api_key: Optional[str] = None):
-        """
-        Initialize the LLM engine with OpenAI client.
+        """Initialize the LLM engine with OpenAI client.
 
         Args:
             model: The OpenAI model to use (default: gpt-4o-mini)
                    Supported: gpt-4o-mini, gpt-4o, gpt-4-turbo, gpt-3.5-turbo
             api_key: OpenAI API key (if not provided, uses OPENAI_API_KEY env var)
+
         """
         # Validate model
         if model not in self.SUPPORTED_MODELS:
@@ -109,7 +112,7 @@ class LLMRecommendationEngine:
         """Test the OpenAI API connection"""
         try:
             # Simple test call
-            response = self.client.chat.completions.create(
+            _ = self.client.chat.completions.create(
                 model=self.model,
                 messages=[{"role": "user", "content": "Test connection"}],
                 max_tokens=10,
@@ -118,12 +121,12 @@ class LLMRecommendationEngine:
         except Exception as e:
             raise Exception(f"API connection test failed: {e}")
 
-    def get_model_info(self) -> Dict[str, Any]:
-        """
-        Get information about the current model.
+    def get_model_info(self) -> dict[str, Any]:
+        """Get information about the current model.
 
         Returns:
             Dictionary with model information
+
         """
         model_info = self.SUPPORTED_MODELS.get(
             self.model,
@@ -138,26 +141,26 @@ class LLMRecommendationEngine:
         return {"model": self.model, "available": self.available, **model_info}
 
     @classmethod
-    def list_supported_models(cls) -> Dict[str, Dict[str, str]]:
-        """
-        List all supported models with their information.
+    def list_supported_models(cls) -> dict[str, dict[str, str]]:
+        """List all supported models with their information.
 
         Returns:
             Dictionary of supported models and their info
+
         """
         return cls.SUPPORTED_MODELS
 
     def generate_recommendations(
-        self, analytics_data: Dict[str, Any]
-    ) -> Dict[str, Any]:
-        """
-        Generate AI-powered recommendations based on analytics data.
+        self, analytics_data: dict[str, Any]
+    ) -> dict[str, Any]:
+        """Generate AI-powered recommendations based on analytics data.
 
         Args:
             analytics_data: Dictionary containing analytics results
 
         Returns:
             Dictionary with structured recommendations
+
         """
         if not self.available:
             return {
@@ -196,14 +199,13 @@ class LLMRecommendationEngine:
 
         except Exception as e:
             return {
-                "error": f"Failed to generate recommendations: {str(e)}",
+                "error": f"Failed to generate recommendations: {e!s}",
                 "model_used": self.model,
                 "status": "error",
             }
 
-    def _create_analytics_prompt(self, data: Dict[str, Any]) -> str:
+    def _create_analytics_prompt(self, data: dict[str, Any]) -> str:
         """Create a structured prompt for the analytics data"""
-
         # Extract key metrics for the prompt
         total_revenue = data.get("total_revenue", 0)
         total_customers = data.get("total_customers", 0)
@@ -240,9 +242,8 @@ class LLMRecommendationEngine:
 
         return prompt
 
-    def _parse_recommendations(self, text: str) -> Dict[str, str]:
+    def _parse_recommendations(self, text: str) -> dict[str, str]:
         """Parse the LLM response into structured categories"""
-
         # Define category markers
         categories = {
             "Revenue Insights": "revenue_insights",
@@ -299,12 +300,12 @@ class LLMRecommendationEngine:
 
         return recommendations
 
-    def test_api_connection(self) -> Dict[str, Any]:
-        """
-        Test the OpenAI API connection and return status information.
+    def test_api_connection(self) -> dict[str, Any]:
+        """Test the OpenAI API connection and return status information.
 
         Returns:
             Dictionary with connection test results
+
         """
         if not self.available:
             return {

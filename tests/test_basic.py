@@ -1,13 +1,13 @@
-"""
-Test suite for Togai LLM Analytics package.
+"""Test suite for Togai LLM Analytics package.
 
 Basic tests to ensure the package imports and core functionality works.
 """
 
-import pytest
-from unittest.mock import Mock, patch
-import tempfile
 import os
+import tempfile
+from unittest.mock import Mock, patch
+
+import pytest
 
 
 def test_package_imports():
@@ -15,14 +15,14 @@ def test_package_imports():
     try:
         from togai_llm_analytics import (
             Customer,
-            Sale,
             DatabaseManager,
-            SalesAnalyzerRegular,
-            SalesAnalyzerDataclass,
-            SalesAnalyzerPydantic,
-            LLMRecommendationEngine,
             DataRepository,
             DataSeeder,
+            LLMRecommendationEngine,
+            Sale,
+            SalesAnalyzerDataclass,
+            SalesAnalyzerPydantic,
+            SalesAnalyzerRegular,
             setup_database,
         )
 
@@ -90,10 +90,10 @@ def test_analytics_classes_initialization():
     """Test that analytics classes can be initialized"""
     from togai_llm_analytics import (
         DatabaseManager,
-        SalesAnalyzerRegular,
+        LLMRecommendationEngine,
         SalesAnalyzerDataclass,
         SalesAnalyzerPydantic,
-        LLMRecommendationEngine,
+        SalesAnalyzerRegular,
     )
 
     # Create temporary database

@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""
-Basic Usage Example for Togai LLM Analytics
+"""Basic Usage Example for Togai LLM Analytics
 
 This example demonstrates the basic functionality of the analytics package,
 showing how to use all three class approaches and generate AI recommendations.
 """
 
-import os
 import sys
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 # Add the package to the Python path for development
@@ -21,11 +20,11 @@ load_dotenv()
 # Import the analytics package
 try:
     from togai_llm_analytics import (
-        setup_database,
-        SalesAnalyzerRegular,
+        LLMRecommendationEngine,
         SalesAnalyzerDataclass,
         SalesAnalyzerPydantic,
-        LLMRecommendationEngine,
+        SalesAnalyzerRegular,
+        setup_database,
     )
 
     print("✅ Successfully imported togai_llm_analytics")
@@ -80,7 +79,7 @@ def main():
     try:
         analyzer_regular = SalesAnalyzerRegular(db_manager, llm_engine)
 
-        print(f"📊 Analytics Results:")
+        print("📊 Analytics Results:")
         print(f"  💰 Total Revenue: ${analyzer_regular.total_revenue:,.2f}")
         print(f"  👥 Total Customers: {analyzer_regular.total_customers}")
         print(f"  🛒 Total Sales: {analyzer_regular.total_sales}")
@@ -102,7 +101,7 @@ def main():
     try:
         analyzer_dataclass = SalesAnalyzerDataclass(db_manager, llm_engine)
 
-        print(f"📊 Analytics Results:")
+        print("📊 Analytics Results:")
         print(f"  💰 Total Revenue: ${analyzer_dataclass.total_revenue:,.2f}")
         print(f"  👥 Total Customers: {analyzer_dataclass.total_customers}")
         print(f"  🛒 Total Sales: {analyzer_dataclass.total_sales}")
@@ -138,7 +137,7 @@ def main():
             db_manager=db_manager, llm_engine=llm_engine
         )
 
-        print(f"📊 Analytics Results:")
+        print("📊 Analytics Results:")
         print(f"  💰 Total Revenue: ${analyzer_pydantic.total_revenue:,.2f}")
         print(f"  👥 Total Customers: {analyzer_pydantic.total_customers}")
         print(f"  🛒 Total Sales: {analyzer_pydantic.total_sales}")
@@ -148,9 +147,9 @@ def main():
         )
 
         # Show Pydantic model features
-        print(f"✨ Pydantic Features:")
-        print(f"  🎯 Model has computed fields for automatic calculation")
-        print(f"  🔧 Automatic validation and type checking")
+        print("✨ Pydantic Features:")
+        print("  🎯 Model has computed fields for automatic calculation")
+        print("  🔧 Automatic validation and type checking")
 
         # Export analytics
         filename = analyzer_pydantic.export_analytics("example_pydantic_analytics.json")

@@ -1,5 +1,4 @@
-"""
-Dataclass implementation for sales analytics.
+"""Dataclass implementation for sales analytics.
 
 This module demonstrates the modern Python dataclass approach with
 automatic field handling and computed properties.
@@ -7,16 +6,15 @@ automatic field handling and computed properties.
 
 import json
 from dataclasses import dataclass, field
-from typing import Dict, Any, List, Optional
+from typing import Any, Optional
 
-from ..database import DataRepository, DatabaseManager
+from ..database import DatabaseManager, DataRepository
 from ..llm import LLMRecommendationEngine
 
 
 @dataclass
 class SalesAnalyzerDataclass:
-    """
-    Dataclass-based sales analyzer with automatic field handling.
+    """Dataclass-based sales analyzer with automatic field handling.
     Demonstrates modern Python dataclass approach with computed fields.
     """
 
@@ -29,7 +27,7 @@ class SalesAnalyzerDataclass:
         if self.llm_engine is None:
             self.llm_engine = LLMRecommendationEngine()
 
-        print(f"📊 Dataclass: Initializing with database")
+        print("📊 Dataclass: Initializing with database")
         print(
             f"    🤖 LLM engine: {'Available' if self.llm_engine.available else 'Not available'}"
         )
@@ -59,23 +57,23 @@ class SalesAnalyzerDataclass:
         return self.total_revenue / self.total_sales
 
     @property
-    def customer_tier_distribution(self) -> Dict[str, int]:
+    def customer_tier_distribution(self) -> dict[str, int]:
         """Get distribution of customers by tier"""
         return self.repository.get_customer_tier_distribution()
 
     @property
-    def top_product(self) -> Dict[str, Any]:
+    def top_product(self) -> dict[str, Any]:
         """Get the top-selling product by revenue"""
         products = self.repository.get_product_revenue_summary()
         return products[0] if products else {}
 
     @property
-    def product_summary(self) -> List[Dict[str, Any]]:
+    def product_summary(self) -> list[dict[str, Any]]:
         """Get summary of all products by revenue"""
         return self.repository.get_product_revenue_summary()
 
     @property
-    def llm_recommendations(self) -> Dict[str, Any]:
+    def llm_recommendations(self) -> dict[str, Any]:
         """Generate AI-powered recommendations using LLM"""
         if not self.llm_engine.available:
             return {"error": "LLM engine not available"}
@@ -94,14 +92,14 @@ class SalesAnalyzerDataclass:
         return self.llm_engine.generate_recommendations(analytics_data)
 
     def export_analytics(self, filename: str = "analytics_dataclass.json") -> str:
-        """
-        Export complete analytics with LLM recommendations to JSON file.
+        """Export complete analytics with LLM recommendations to JSON file.
 
         Args:
             filename: Output filename
 
         Returns:
             Path to the exported file
+
         """
         analytics_data = {
             "analyzer_type": "Dataclass",

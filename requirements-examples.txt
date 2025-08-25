@@ -1,0 +1,4 @@
+# Optional dependencies for LLM integration and examples
+openai
+httpx
+python-dotenv
