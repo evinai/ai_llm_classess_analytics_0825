@@ -18,10 +18,11 @@ PACKAGE_NAME = togai_llm_analytics
 DIST_NAME = togai_llm_analytics
 
 # Detect CI environment and set Python command accordingly
+# In CI, we still use the venv python since that's where dependencies are installed
 ifdef CI
-	PYTHON_CMD = python
+	PYTHON_CMD = $(VENV_NAME)/bin/python
 else ifdef GITHUB_ACTIONS
-	PYTHON_CMD = python
+	PYTHON_CMD = $(VENV_NAME)/bin/python
 else
 	PYTHON_CMD = $(VENV_NAME)/bin/python
 endif
@@ -70,68 +71,38 @@ install-examples: venv
 # Run tests
 test:
 	@echo "🧪 Running tests..."
-ifdef CI
-	@python -m pytest --cov=src --cov-report=term-missing
-else ifdef GITHUB_ACTIONS
-	@python -m pytest --cov=src --cov-report=term-missing
-else
 	@if [ -d "$(VENV_NAME)" ]; then \
-		$(VENV_NAME)/bin/python -m pytest --cov=src --cov-report=term-missing; \
+		$(PYTHON_CMD) -m pytest --cov=src --cov-report=term-missing; \
 	else \
 		echo "❌ Virtual environment not found. Run 'make install-dev' first."; \
 		exit 1; \
 	fi
-endif
 
 # Run linting
 lint:
 	@echo "🔍 Running linting..."
-ifdef CI
-	@echo "Running ruff check..."
-	@python -m ruff check src/ tests/ examples/ || echo "⚠️  Ruff found some issues (non-critical)"
-	@echo "Running basic mypy check..."
-	@python -m mypy src/$(PACKAGE_NAME) || echo "⚠️  MyPy found some issues (non-critical)"
-	@echo "✅ Linting completed (warnings may be present)"
-else ifdef GITHUB_ACTIONS
-	@echo "Running ruff check..."
-	@python -m ruff check src/ tests/ examples/ || echo "⚠️  Ruff found some issues (non-critical)"
-	@echo "Running basic mypy check..."
-	@python -m mypy src/$(PACKAGE_NAME) || echo "⚠️  MyPy found some issues (non-critical)"
-	@echo "✅ Linting completed (warnings may be present)"
-else
 	@if [ -d "$(VENV_NAME)" ]; then \
 		echo "Running ruff check..."; \
-		$(VENV_NAME)/bin/python -m ruff check src/ tests/ examples/ || echo "⚠️  Ruff found some issues (non-critical)"; \
+		$(PYTHON_CMD) -m ruff check src/ tests/ examples/ || echo "⚠️  Ruff found some issues (non-critical)"; \
 		echo "Running basic mypy check..."; \
-		$(VENV_NAME)/bin/python -m mypy src/$(PACKAGE_NAME) || echo "⚠️  MyPy found some issues (non-critical)"; \
+		$(PYTHON_CMD) -m mypy src/$(PACKAGE_NAME) || echo "⚠️  MyPy found some issues (non-critical)"; \
 		echo "✅ Linting completed (warnings may be present)"; \
 	else \
 		echo "❌ Virtual environment not found. Run 'make install-dev' first."; \
 		exit 1; \
 	fi
-endif
 
 # Format code
 format:
 	@echo "🎨 Formatting code..."
-ifdef CI
-	@python -m black src/ tests/ examples/
-	@python -m ruff check --fix src/ tests/ examples/
-	@echo "All checks passed!"
-else ifdef GITHUB_ACTIONS
-	@python -m black src/ tests/ examples/
-	@python -m ruff check --fix src/ tests/ examples/
-	@echo "All checks passed!"
-else
 	@if [ -d "$(VENV_NAME)" ]; then \
-		$(VENV_NAME)/bin/python -m black src/ tests/ examples/; \
-		$(VENV_NAME)/bin/python -m ruff check --fix src/ tests/ examples/; \
+		$(PYTHON_CMD) -m black src/ tests/ examples/; \
+		$(PYTHON_CMD) -m ruff check --fix src/ tests/ examples/; \
 		echo "All checks passed!"; \
 	else \
 		echo "❌ Virtual environment not found. Run 'make install-dev' first."; \
 		exit 1; \
 	fi
-endif
 
 # Run example files
 examples:
