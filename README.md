@@ -167,7 +167,7 @@ llm = LLMRecommendationEngine(model="gpt-4o-mini")
 model_info = llm.get_model_info()
 print(f"Using: {model_info['model']} - {model_info['description']}")
 ```
-```
+
 
 #### 2. **LLM Processing Pipeline**
 
